@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Divyal Anand Goli | Student Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── RESET & BASE ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d0f14;
+      --surface:   #13161e;
+      --card:      #1a1e2a;
+      --border:    #252a38;
+      --accent:    #4fc3f7;
+      --accent2:   #81d4fa;
+      --green:     #69f0ae;
+      --yellow:    #ffd54f;
+      --text:      #e8eaf0;
+      --muted:     #7b8299;
+      --heading:   #ffffff;
+      --mono:      'Space Mono', monospace;
+      --sans:      'Sora', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 40px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      height: 3px;
+      width: 48px;
+      background: var(--accent);
+      margin-top: 10px;
+      border-radius: 2px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13, 15, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+
+    nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO / HEADER ── */
+    #home {
+      border-bottom: 1px solid var(--border);
+      padding: 110px 0 90px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #home::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -80px;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(79,195,247,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(79,195,247,0.08);
+      border: 1px solid rgba(79,195,247,0.22);
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+    }
+
+    .hero-name {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 700;
+      color: var(--heading);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero-name span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 36px;
+      font-weight: 300;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .about-text p {
+      color: var(--text);
+      margin-bottom: 16px;
+      font-size: 0.97rem;
+    }
+
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .about-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .about-stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .about-stat .num {
+      font-family: var(--mono);
+      font-size: 2rem;
+      color: var(--accent);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .about-stat .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+      letter-spacing: 0.06em;
+    }
+
+    .divider { width: 100%; height: 1px; background: var(--border); }
+
+    /* ── EDUCATION ── */
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 28px 32px;
+    }
+
+    .edu-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--heading);
+      margin-bottom: 6px;
+    }
+
+    .edu-card .institution {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .edu-card .year-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      background: rgba(79,195,247,0.1);
+      border: 1px solid rgba(79,195,247,0.25);
+      color: var(--accent);
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    .edu-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 20px;
+      text-align: center;
+      transition: border-color 0.25s, transform 0.2s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .skill-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .skill-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--heading);
+      margin-bottom: 6px;
+    }
+
+    .skill-card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .skill-level {
+      margin-top: 14px;
+      height: 4px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .skill-level-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      transition: border-color 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover { border-color: var(--green); }
+
+    .project-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .project-card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--heading);
+      margin-bottom: 10px;
+    }
+
+    .project-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      flex: 1;
+      line-height: 1.6;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--green);
+    }
+
+    /* ── CONTACT ── */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .contact-info h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--heading);
+      margin-bottom: 16px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(79,195,247,0.08);
+      border: 1px solid rgba(79,195,247,0.2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item .detail-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .contact-item .detail-value {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .contact-note {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .contact-note h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--heading);
+      margin-bottom: 10px;
+    }
+
+    .contact-note p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .contact-note ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-note ul li {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-note ul li::before {
+      content: '›';
+      color: var(--accent);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 36px 0;
+      text-align: center;
+    }
+
+    footer p {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    footer span { color: var(--accent); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .about-grid,
+      .projects-grid,
+      .contact-wrapper { grid-template-columns: 1fr; }
+
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+
+      .hero-name { font-size: 2rem; }
+
+      .nav-links { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <span class="nav-logo">DAG_</span>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="container">
+      <div class="hero-tag">Student Portfolio</div>
+      <h1 class="hero-name">Divyal<br><span>Anand Goli</span></h1>
+      <p class="hero-subtitle">Diploma Student · Computer Technology · Solapur</p>
+      <div class="hero-badges">
+        <span class="badge">1st Year</span>
+        <span class="badge">S.E.S Polytechnic</span>
+        <span class="badge">HTML &amp; CSS</span>
+        <span class="badge">C Programming</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <p class="section-label">// 01 &nbsp;—&nbsp; About</p>
+      <h2 class="section-title">About Me</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Hi! I'm <strong style="color:var(--heading)">Divyal Anand Goli</strong>, a first-year Diploma student
+            in Computer Technology at S.E.S Polytechnic, Solapur. I'm passionate about
+            computers and technology, and I'm just beginning my journey into the world of
+            programming and web development.
+          </p>
+          <p>
+            I enjoy learning how computers work and how we can use code to build useful
+            things. Right now I'm focusing on understanding the basics of HTML, CSS, and
+            C Programming so I can grow into a skilled developer.
+          </p>
+          <p>
+            Outside of studies, I like exploring new software, solving small coding
+            problems, and working on beginner-level projects to strengthen my skills.
+          </p>
+        </div>
+        <div class="about-card">
+          <div class="about-stat">
+            <span class="num">1st</span>
+            <span class="label">Year of Diploma</span>
+          </div>
+          <div class="divider"></div>
+          <div class="about-stat">
+            <span class="num">3</span>
+            <span class="label">Core skills learned</span>
+          </div>
+          <div class="divider"></div>
+          <div class="about-stat">
+            <span class="num">2</span>
+            <span class="label">Projects completed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="container">
+      <p class="section-label">// 02 &nbsp;—&nbsp; Education</p>
+      <h2 class="section-title">Education</h2>
+      <div class="edu-card">
+        <h3>Diploma in Computer Technology</h3>
+        <p class="institution">S.E.S Polytechnic, Solapur</p>
+        <span class="year-badge">2024 – Present &nbsp;·&nbsp; 1st Year</span>
+        <p>
+          Currently enrolled in a three-year Diploma programme focused on computer science
+          fundamentals, programming, digital electronics, and networking. The course
+          provides hands-on training in both hardware and software aspects of computing.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <p class="section-label">// 03 &nbsp;—&nbsp; Skills</p>
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">🌐</div>
+          <h3>HTML</h3>
+          <p>Structuring web pages using headings, paragraphs, lists, links, and images.</p>
+          <div class="skill-level"><div class="skill-level-fill" style="width:65%"></div></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">🎨</div>
+          <h3>CSS</h3>
+          <p>Styling web pages with colors, fonts, spacing, and basic layouts.</p>
+          <div class="skill-level"><div class="skill-level-fill" style="width:55%"></div></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">💻</div>
+          <h3>C Programming</h3>
+          <p>Writing basic programs using variables, loops, conditions, and functions.</p>
+          <div class="skill-level"><div class="skill-level-fill" style="width:50%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <p class="section-label">// 04 &nbsp;—&nbsp; Projects</p>
+      <h2 class="section-title">Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <p class="project-num">PROJECT / 01</p>
+          <h3>Personal Profile Webpage</h3>
+          <p>
+            A simple personal profile page built using HTML and CSS. It includes a photo
+            placeholder, a short bio section, a list of hobbies, and a contact section —
+            all styled with basic CSS properties like colors, fonts, and margins.
+          </p>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <p class="project-num">PROJECT / 02</p>
+          <h3>Calculator (C Program)</h3>
+          <p>
+            A command-line calculator written in C that can perform addition, subtraction,
+            multiplication, and division. Uses switch-case statements and takes user input
+            to display the result on the screen.
+          </p>
+          <div class="project-tags">
+            <span class="tag">C Language</span>
+            <span class="tag">Switch-Case</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <p class="section-label">// 05 &nbsp;—&nbsp; Contact</p>
+      <h2 class="section-title">Get In Touch</h2>
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <h3>Contact Details</h3>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <p class="detail-label">Email</p>
+              <p class="detail-value">divyalanandgoli@email.com</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🏫</div>
+            <div>
+              <p class="detail-label">Institution</p>
+              <p class="detail-value">S.E.S Polytechnic, Solapur</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <p class="detail-label">Location</p>
+              <p class="detail-value">Solapur, Maharashtra, India</p>
+            </div>
+          </div>
+        </div>
+        <div class="contact-note">
+          <h3>Let's Connect</h3>
+          <p>
+            I'm a beginner student always eager to learn. Feel free to reach out
+            if you'd like to collaborate on basic projects or share knowledge!
+          </p>
+          <ul>
+            <li>Open to beginner-level project collaborations</li>
+            <li>Happy to receive feedback on my work</li>
+            <li>Looking to connect with fellow students</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>Designed &amp; built by <span>Divyal Anand Goli</span> &nbsp;·&nbsp; Diploma in Computer Technology &nbsp;·&nbsp; S.E.S Polytechnic, Solapur</p>
+    </div>
+  </footer>
+
+</body>
+</html>
